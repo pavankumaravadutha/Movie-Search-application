@@ -1,0 +1,27 @@
+<div style="text-align:center; margin-top:50px;">
+  <h1>Movie Search</h1>
+  <input [(ngModel)]="searchTerm" placeholder="Enter movie/actor/director name" />
+  <button (click)="search()">Search</button>
+
+  
+  <table *ngIf="movies.length > 0" border="1" style="margin: 20px auto; border-collapse: collapse; width: 80%;">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Year</th>
+        <th>Language</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let movie of movies">
+        <td>{{ movie.title }}</td>
+        <td>{{ movie.year }}</td>
+        <td>{{ movie.language }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="movies.length === 0 && searchTerm">
+    <p>No movies found.</p>
+  </div>
+</div>
